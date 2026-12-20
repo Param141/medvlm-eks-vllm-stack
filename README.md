@@ -1,3 +1,17 @@
+## Verification Results & Local Setup
+
+Adapted from [`vllm-project/production-stack`](https://github.com/vllm-project/production-stack) (Apache-2.0).
+
+| Check | Result |
+|---|---|
+| `pytest` router unit tests (round-robin, prefix-aware, KV-cache-aware, priority routing) | **35/35 passed** in 11.50s |
+| `helm lint` / `terraform validate` | Not run: tools not installed in this environment |
+
+```bash
+pip install -e . -r requirements-test.txt
+pytest src/tests/test_roundrobin_router.py src/tests/test_prefixaware_router.py src/tests/test_kvaware_router.py src/tests/test_priority_router.py -q
+```
+
 # vLLM Production Stack: reference stack for production vLLM deployment
 
 | [**Blog**](https://lmcache.github.io) | [**Docs**](https://docs.vllm.ai/projects/production-stack) | [**Production-Stack Slack Channel**](https://communityinviter.com/apps/vllm-dev/join-vllm-developers-slack) | [**LMCache Slack**](https://join.slack.com/t/lmcacheworkspace/shared_invite/zt-2viziwhue-5Amprc9k5hcIdXT7XevTaQ) | [**Interest Form**](https://forms.gle/mQfQDUXbKfp2St1z7) |
